@@ -1,25 +1,23 @@
-import logo from './logo.svg';
 import './App.css';
+import Header from './Components/header';
+import TarefaForm from './Components/TarefaForm';
+import TarefaLista from './Components/TarefaLista';
+import { useState } from 'react';
 
 function App() {
+  const [tarefas, setTarefas] = useState([])
+
+  function addTarefa(tarefa) {
+    setTarefas([...tarefas, tarefa])
+  }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="container mt-4">
+      <Header titulo="Gerenciador de Tarefas" />
+      <TarefaForm onAdd={addTarefa} />
+      <TarefaLista tarefas={tarefas} />
     </div>
-  );
+  )
 }
 
 export default App;
